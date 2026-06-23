@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap');
+
+:root {
+  --green-primary: #15803d;
+  --green-dark: #14532d;
+  --green-darker: #052e16;
+  --gold: #d97706;
+  --gold-light: #fbbf24;
+  --cream: #fafaf7;
+  --text-dark: #0f1a0f;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', system-ui, sans-serif; background: #fff; color: var(--text-dark); -webkit-font-smoothing: antialiased; }
+
+/* Typography */
+.font-display { font-family: 'Playfair Display', Georgia, serif; }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #f1f5f1; }
+::-webkit-scrollbar-thumb { background: var(--green-primary); border-radius: 10px; }
+
+/* Grain texture overlay for premium feel */
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Section headers */
+.section-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #f0fdf4;
+  color: var(--green-primary);
+  padding: 6px 16px;
+  border-radius: 100px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  border: 1px solid #bbf7d0;
+}
+
+/* Animated underline */
+.animated-link { position: relative; }
+.animated-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 2px;
+  background: var(--gold-light);
+  transition: width 0.3s ease;
+}
+.animated-link:hover::after { width: 100%; }
+
+/* Card styles */
+.card-elevated {
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid #e8f5e9;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1), border-color 0.3s ease;
+}
+.card-elevated:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 24px 48px -12px rgba(21, 128, 61, 0.15);
+  border-color: #86efac;
+}
+
+/* Product card */
+.product-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #f0f0f0;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+.product-card:hover {
+  border-color: #86efac;
+  box-shadow: 0 12px 30px rgba(21, 128, 61, 0.1);
+  transform: translateY(-3px);
+}
+
+/* Hero gradient */
+.hero-overlay {
+  background: linear-gradient(105deg, rgba(5,46,22,0.93) 0%, rgba(20,83,45,0.82) 45%, rgba(5,46,22,0.55) 100%);
+}
+
+/* Spinner */
+.spinner {
+  width: 40px; height: 40px;
+  border: 3px solid #d1fae5;
+  border-top-color: var(--green-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* Number counter animation */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Floating WhatsApp button */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 28px; right: 28px;
+  z-index: 999;
+  background: #25d366;
+  color: white;
+  width: 58px; height: 58px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 8px 24px rgba(37, 211, 102, 0.45);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: pulse-green 2.5s ease-in-out infinite;
+}
+.whatsapp-btn:hover { transform: scale(1.12); box-shadow: 0 12px 32px rgba(37, 211, 102, 0.6); }
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 8px 24px rgba(37,211,102,0.45), 0 0 0 0 rgba(37,211,102,0.3); }
+  50% { box-shadow: 0 8px 24px rgba(37,211,102,0.45), 0 0 0 12px rgba(37,211,102,0); }
+}
+
+/* Badge */
+.badge-gold {
+  background: linear-gradient(135deg, #d97706, #fbbf24);
+  color: white;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+}
+
+/* Marquee */
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track { animation: marquee 30s linear infinite; }
+.marquee-track:hover { animation-play-state: paused; }
+
+/* Admin sidebar gradient */
+.admin-sidebar { background: linear-gradient(180deg, #052e16 0%, #14532d 60%, #15803d 100%); }
+
+/* Frosted glass */
+.glass {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.15);
+}

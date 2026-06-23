@@ -1,9 +1,10 @@
 import { createClient } from '@supabase/supabase-js'
 
-export const supabase = createClient(
-  process.env.NEXT_PUBLIC_SUPABASE_URL!,
-  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
-)
+// Supabase project keys (hardcoded — no environment variables needed)
+const supabaseUrl = 'https://qmjsccxekduitbhvsytf.supabase.co'
+const supabaseAnonKey = 'sb_publishable_Jep_T2DOGYJFvhAQ9ep88g_7aP0B-UA'
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey)
 
 export interface Category {
   id: number; name: string; icon: string; description: string; order_index: number; created_at: string

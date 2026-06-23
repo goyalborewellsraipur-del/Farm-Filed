@@ -48,7 +48,7 @@ export default function Navbar({ settings }: { settings: SiteSettings | null }) 
           {/* Logo */}
           <a href="#home" className="flex items-center gap-3 flex-shrink-0">
             {settings?.logo_url ? (
-              <img src={settings.logo_url} alt={settings.company_name || 'Farm Field'} className="h-11 w-auto" />
+              <img src={settings.logo_url} alt={settings.company_name || 'Farm Field'} className="h-16 md:h-20 w-auto" />
             ) : (
               <span className="text-[26px] font-black italic tracking-tight" style={{ fontFamily: 'Georgia, serif' }}>
                 <span style={{ color: '#14532d' }}>FARM</span><span style={{ color: '#d97706' }}>FIELD</span>
